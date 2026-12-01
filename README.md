@@ -1,3 +1,6 @@
+# WASIK
+WASIK adalah merupakan Website ASIK yang menjadi sarana pengguna untuk mengunduh dan menggunakan ASIK (Administrasi Bukti Fisik)
+
 # Website ASIK — Gerbang Download Aplikasi Desktop
 
 Website publik satu halaman (HTML + CSS + JS murni, tanpa build step)
@@ -16,15 +19,45 @@ desktop. ASIK tersedia untuk **Windows, macOS, dan Linux** — tidak ada versi m
 
 ## Struktur folder
 
+Dua implementasi dalam satu repo:
+
 ```
 Website ASIK/
-├── index.html        ← seluruh konten halaman
+├── index.html        ← versi statis (HTML+CSS+JS murni, tanpa build) — fallback/band­ing
 ├── css/
-│   └── style.css     ← desain glass (token warna, komponen, responsif)
+│   └── style.css     ← desain versi statis
 ├── js/
-│   └── script.js     ← konfigurasi + interaksi (menu, form, animasi)
+│   └── script.js     ← konfigurasi + interaksi versi statis
+├── react/            ← VERSI AKTIF (React 19 + Vite 8)
+│   ├── index.html
+│   ├── vite.config.js
+│   └── src/
+│       ├── data/site.js      ← SEMUA teks & konfigurasi (platform, kontak, versi)
+│       ├── components/       ← HeroShowcase (jendela aplikasi 3D parallax), Features,
+│       │                     Download, Contact, SiteHeader/Footer, dll.
+│       ├── hooks/            ← usePlatform, useScrollState, useReveal
+│       ├── styles/global.css ← token tema gelap + animasi latar ombak
+│       └── assets/           ← latar webp (33 KB)
 └── README.md
 ```
+
+### Menjalankan versi React
+
+```bash
+cd react
+npm install        # sekali saja
+npm run dev        # http://localhost:5180
+npm run build      # hasil statis di react/dist/ (portable, base relatif)
+```
+
+`react/dist/` bisa di-host di mana saja (GitHub Pages, Netlify, Vercel) karena
+`vite.config.js` memakai `base: "./"` sehingga aset tetap jalan dari subfolder.
+
+### Mengubah isi halaman
+
+Hampir semua teks, tautan download, versi aplikasi, dan data kontak ada di satu
+file: **`react/src/data/site.js`**. Warna/tema ada di blok `:root` pada
+`react/src/styles/global.css`.
 
 ## Konsep desain: premium · glass · calm
 
