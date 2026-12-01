@@ -1,2 +1,2 @@
 # WASIK
-WASIK adalah akronim dari Website ASIK yang menjadi jembatan user untuk mengunduh dan menggunakan ASIK (Administrasi Bukti Fisik)
+WASIK adalah merupakan Website ASIK yang menjadi sarana pengguna untuk mengunduh dan menggunakan ASIK (Administrasi Bukti Fisik)
