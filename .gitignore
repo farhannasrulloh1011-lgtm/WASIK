@@ -1,0 +1,16 @@
+# dependencies & build output
+react/node_modules/
+react/dist/
+react/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+npm-debug.log*
+*.local
+.vscode/
+.idea/
+
+# aset desain mentah (besar: PSD/EPS/JPG stok) & proses sementara
+Design/
+.preview/

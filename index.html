@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASIK — Administrasi Bukti Fisik</title>
+  <meta name="description" content="ASIK adalah aplikasi administrasi bukti fisik (SPJ BOS) untuk sekolah. Download ASIK versi aplikasi desktop untuk Windows, macOS, dan Linux." />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%238ed0ff'/%3E%3Cstop%20offset='.5'%20stop-color='%233b7de0'/%3E%3Cstop%20offset='1'%20stop-color='%230046bd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='17'%20fill='url%28%23g%29'/%3E%3Cpath%20d='M32%2016%2019.5%2045.5h5.4l2.5-6.1h9.2l2.5%206.1h5.4L32%2016Zm-3.3%2018.6%203.3-8%203.3%208h-6.6Z'%20fill='%23fff'/%3E%3Cpath%20d='M15%2038.5c5.6%204.6%2013.2%206.6%2021%205.4'%20stroke='rgba%28255%2C255%2C255%2C.6%29'%20stroke-width='2.4'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Wordmark ASIK: satu sprite, dipakai header + footer -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="asikG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8ed0ff"/>
+        <stop offset=".5" stop-color="#3b7de0"/>
+        <stop offset="1" stop-color="#0046bd"/>
+      </linearGradient>
+    </defs>
+    <symbol id="asik-mark" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="17" fill="url(#asikG)"/>
+      <path d="M32 16 19.5 45.5h5.4l2.5-6.1h9.2l2.5 6.1h5.4L32 16Zm-3.3 18.6 3.3-8 3.3 8h-6.6Z" fill="#fff"/>
+      <path d="M15 38.5c5.6 4.6 13.2 6.6 21 5.4" stroke="rgba(255,255,255,.6)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#beranda" aria-label="ASIK Beranda">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#asik-mark"/></svg></span>
+        <span class="brand-text">ASIK<small>Administrasi Bukti Fisik</small></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#beranda" class="active">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#download">Download</a>
+        <a href="#kontak">Kontak</a>
+        <a class="btn btn-primary nav-cta" href="#download">Download App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- BERANDA / HERO -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">Khusus desktop · Windows, macOS, Linux</span>
+          <h1>ASIK — Administrasi<br />Bukti Fisik Jadi Cepat,<br />Rapi, dan Siap Cetak.</h1>
+          <p>
+            Gerbang resmi untuk mengunduh <strong>ASIK</strong> versi aplikasi desktop.
+            Kelola Surat Perintah Jalan, honorarium, BKU, LPJ, dan dokumen SPJ BOS
+            dari satu tempat — tanpa ribet.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#download" id="heroPrimary" data-platform="windows">
+              <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg> <span id="heroPrimaryLabel">Download untuk Windows</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#download">
+              Lihat semua platform →
+            </a>
+          </div>
+
+          <ul class="hero-meta">
+            <li><strong id="appVersion">v1.0.0</strong> · <span id="appUpdated">Terbaru</span></li>
+            <li>Windows · macOS · Linux</li>
+            <li>Gratis untuk sekolah</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="berkas berkas-1"><span></span><span></span><span></span><span></span></div>
+          <div class="berkas berkas-2"><span></span><span></span><span></span></div>
+          <div class="berkas berkas-3"><span></span><span></span><span></span></div>
+
+          <div class="laptop">
+            <div class="laptop-lid">
+              <div class="laptop-screen">
+                <div class="app-bar"><i></i><i></i><i></i><b>ASIK — Administrasi Bukti Fisik</b></div>
+                <div class="app-body">
+                  <aside class="app-side">
+                    <div class="side-logo">A</div>
+                    <div class="side-item active"></div>
+                    <div class="side-item"></div>
+                    <div class="side-item"></div>
+                    <div class="side-item"></div>
+                  </aside>
+                  <div class="app-main">
+                    <div class="main-title"><strong>Daftar Berkas SPJ</strong><small>128 dokumen · tersusun & siap cetak</small></div>
+                    <div class="file-row"><em>SPJ-001</em><span></span><i class="tag ok">Arsip</i></div>
+                    <div class="file-row"><em>SPJ-002</em><span></span><i class="tag ok">Selesai</i></div>
+                    <div class="file-row"><em>BKU-014</em><span></span><i class="tag">Proses</i></div>
+                    <div class="file-row"><em>LPJ-006</em><span></span><i class="tag ok">Arsip</i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"><span class="base-groove"></span></div>
+          </div>
+
+          <div class="hero-caption" aria-hidden="true">
+            <span>✓ Pemberkasan otomatis</span><i></i><span>✓ Siap arsip &amp; cetak</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section class="section" id="layanan">
+      <div class="container">
+        <div class="section-head left reveal">
+          <span class="eyebrow">Layanan & Fitur</span>
+          <h2>Semua Kebutuhan Administrasi SPJ<br class="desktop-only" /> dalam Satu Aplikasi</h2>
+          <p>Dirancang khusus untuk admin sekolah, operator BOS, dan guru — dengan alur yang sederhana dan terdokumentasi.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+            <h3>Dokumen SPJ</h3>
+            <p>Buat, edit, dan terbitkan Surat Perintah Jalan dengan template rapi dan nomor surat otomatis.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg></div>
+            <h3>Data Guru & Honorarium</h3>
+            <p>Kelola data guru, jabatan, dan perhitungan honorarium dengan helper yang meminimalkan salah hitung.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7"/></svg></div>
+            <h3>Buku Kas Umum (BKU)</h3>
+            <p>Pencatatan pemasukan dan pengeluaran BOS yang terstruktur, mudah dicari, dan siap direkap.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13h6"/></svg></div>
+            <h3>LPJ & Arsip Dokumen</h3>
+            <p>Susun LPJ dan simpan dokumen pendukung dalam satu arsip yang tertib dan mudah ditelusur.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></div>
+            <h3>Laporan & Cetak</h3>
+            <p>Ringkasan, preview dokumen, dan cetak PDF dengan tampilan yang bersih untuk kebutuhan administrasi.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Offline & Aman</h3>
+            <p>Data tersimpan di perangkat Anda. Cadangkan secara berkala dan kendalikan akses aplikasi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="section section-alt" id="tentang">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="eyebrow">Tentang ASIK</span>
+          <h2>Kenapa Sekolah Memilih ASIK?</h2>
+          <p>
+            ASIK lahir dari kebutuhan nyata di sekolah: administrasi SPJ dan BOS yang sering tercecer
+            di banyak file, sulit dilacak, dan memakan waktu. ASIK menyatukannya dalam aplikasi desktop
+            yang ringan, cepat dibuka, dan enak dipakai setiap hari.
+          </p>
+          <p>
+            Website ini adalah <strong>gerbang pertama</strong> sebelum Anda mengunduh aplikasi.
+            Semua file download, catatan versi, dan panduan instalasi dikumpulkan di satu tempat
+            agar mudah dibagikan ke rekan sekolah.
+          </p>
+          <ul class="check-list">
+            <li>Fokus untuk administrasi sekolah & BOS</li>
+            <li>Tampilan sederhana, tidak membingungkan</li>
+            <li>Dapat dipakai tanpa koneksi internet untuk pekerjaan harian</li>
+            <li>Terus diperbaiki berdasarkan masukan pengguna</li>
+          </ul>
+        </div>
+
+        <aside class="about-card reveal">
+          <h3>Untuk Siapa?</h3>
+          <ul>
+            <li><strong>Admin / Operator Sekolah</strong><br /><span>Kelola SPJ, BKU, dan LPJ harian.</span></li>
+            <li><strong>Guru & Tenaga Kependidikan</strong><br /><span>Lihat dan cetak dokumen terkait perjalanan dinas.</span></li>
+            <li><strong>Kepala Sekolah</strong><br /><span>Pantau rekap dan dokumen yang sudah terbit.</span></li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#download">Unduh ASIK Sekarang</a>
+          <p class="muted center">Gratis · Tanpa perlu daftar di website ini</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Download</span>
+          <h2>Pilih Platform Komputer Anda</h2>
+          <p>ASIK tersedia untuk Windows, macOS, dan Linux. Unduh berkas yang sesuai, lalu ikuti panduan instalasi singkat di bawah ini.</p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card reveal" data-platform="windows">
+            <span class="os-badge" hidden>✓ Untuk komputer ini</span>
+            <div class="platform-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM12 4.2 21 3v8.5h-9zM3 13h7.5v6.8L3 18.7zM12 13h9v8l-9-1.3z"/></svg></div>
+            <h3>ASIK untuk Windows</h3>
+            <p class="muted">File Installer (.exe) · <span id="sizeWindows">—</span></p>
+            <ul class="spec-list">
+              <li>Windows 10 / 11 (64-bit)</li>
+              <li>RAM minimal 4 GB</li>
+              <li>Ruang kosong ±500 MB</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#" id="btnWindows"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg> Download .exe</a>
+            <p class="muted small center">Jalankan installer, lalu buka ASIK dari Start Menu. Bila SmartScreen muncul: <em>More info → Run anyway</em>.</p>
+          </article>
+
+          <article class="download-card reveal" data-platform="macos">
+            <span class="os-badge" hidden>✓ Untuk komputer ini</span>
+            <div class="platform-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8.2c-2.6-2.3-6.5-.6-6.9 3.3-.4 4 2.6 8.5 4.9 8.5.9 0 1.3-.5 2-.5s1.1.5 2 .5c2.3 0 5.3-4.5 4.9-8.5-.4-3.9-4.3-5.6-6.9-3.3z"/><path d="M12 8.2c0-2.2 1.6-3.9 3.6-4"/></svg></div>
+            <h3>ASIK untuk macOS</h3>
+            <p class="muted">Disk Image (.dmg) · <span id="sizeMacos">—</span></p>
+            <ul class="spec-list">
+              <li>macOS 12 Monterey ke atas</li>
+              <li>Intel &amp; Apple Silicon (universal)</li>
+              <li>Ruang kosong ±500 MB</li>
+            </ul>
+            <a class="btn btn-secondary btn-block" href="#" id="btnMacos"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg> Download .dmg</a>
+            <p class="muted small center">Seret ASIK ke folder Applications. Bila ditolak Gatekeeper: klik kanan aplikasi → <em>Open</em>.</p>
+          </article>
+
+          <article class="download-card reveal" data-platform="linux">
+            <span class="os-badge" hidden>✓ Untuk komputer ini</span>
+            <div class="platform-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M6.5 9.5 9 12l-2.5 2.5M12.5 14.5H17"/></svg></div>
+            <h3>ASIK untuk Linux</h3>
+            <p class="muted">.deb · .rpm · AppImage · <span id="sizeLinux">—</span></p>
+            <ul class="spec-list">
+              <li>Ubuntu 20.04+ / Debian 11+</li>
+              <li>Fedora / RHEL (.rpm)</li>
+              <li>Distro lain via AppImage</li>
+            </ul>
+            <a class="btn btn-secondary btn-block" href="#" id="btnLinux"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg> Download Linux</a>
+            <p class="muted small center">Untuk AppImage: <code>chmod +x ASIK.AppImage</code> lalu jalankan. Paket .deb/.rpm ikuti manajer paket Anda.</p>
+          </article>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step reveal"><span>1</span><h4>Unduh</h4><p>Klik salah satu tombol download di atas.</p></div>
+          <div class="step reveal"><span>2</span><h4>Pasang</h4><p>Jalankan file yang terunduh dan ikuti panduan instalasi.</p></div>
+          <div class="step reveal"><span>3</span><h4>Mulai</h4><p>Buka ASIK, buat data awal sekolah Anda, dan mulai administrasi.</p></div>
+        </div>
+
+        <details class="changelog reveal">
+          <summary>Catatan versi & changelog terbaru</summary>
+          <div id="changelogBody">
+            <p><strong>v1.0.0 — Rilis awal website & aplikasi</strong></p>
+            <ul>
+              <li>Website gerbang download ASIK resmi.</li>
+              <li>Fitur inti: SPJ, Data Guru/Honor, BKU, LPJ, cetak dokumen.</li>
+              <li>Perbaikan dan peningkatan akan dicatat di sini setiap rilis.</li>
+            </ul>
+            <p class="muted small">Ganti teks ini lewat <code>js/script.js</code> → <code>APP_CONFIG.changelog</code>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section section-alt" id="kontak">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Kontak</span>
+          <h2>Butuh Bantuan<br />atau Masukan?</h2>
+          <p>Kirim pertanyaan seputar download, instalasi, atau fitur ASIK. Kami akan membalas secepatnya pada jam kerja.</p>
+
+          <ul class="contact-list">
+            <li><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><strong>Email</strong><br /><a href="mailto:asik@sekolah.sch.id">asik@sekolah.sch.id</a></div></li>
+            <li><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20.5l1.5-4.2a8.38 8.38 0 0 1-1.1-4.8 8.4 8.4 0 0 1 8.4-8.4h.3a8.38 8.38 0 0 1 8.9 8.4z"/></svg></span><div><strong>WhatsApp</strong><br /><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">+62 812-3456-7890</a></div></li>
+            <li><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><strong>Alamat</strong><br />Jl. Pendidikan No. 1, Kota Anda</div></li>
+            <li><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>Jam Layanan</strong><br />Senin–Jumat · 08.00–15.00 WIB</div></li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <label>
+            Nama lengkap
+            <input type="text" name="nama" placeholder="Nama Anda" required />
+          </label>
+          <label>
+            Email / WhatsApp
+            <input type="text" name="kontak" placeholder="email@contoh.com / 08xx" required />
+          </label>
+          <label>
+            Keperluan
+            <select name="topik">
+              <option>Kendala download / instalasi</option>
+              <option>Pertanyaan fitur</option>
+              <option>Laporan bug</option>
+              <option>Usulan fitur</option>
+              <option>Lainnya</option>
+            </select>
+          </label>
+          <label>
+            Pesan
+            <textarea name="pesan" rows="5" placeholder="Tulis pesan Anda..." required></textarea>
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Kirim Pesan</button>
+          <p class="form-note" id="formNote" role="status"></p>
+          <p class="muted small center">Formulir ini demo tampilan. Hubungkan ke email/API lewat <code>js/script.js</code> bila Anda sudah siap.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#asik-mark"/></svg></span><span class="brand-text">ASIK<small>Administrasi Bukti Fisik</small></span></a>
+        <p>Aplikasi administrasi bukti fisik (SPJ BOS) untuk sekolah — cepat, rapi, dan siap cetak.</p>
+      </div>
+      <nav aria-label="Tautan footer">
+        <strong>Tautan</strong>
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#download">Download</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <div>
+        <strong>Download</strong>
+        <a href="#" id="footerWindows">ASIK untuk Windows (.exe)</a>
+        <a href="#" id="footerMacos">ASIK untuk macOS (.dmg)</a>
+        <a href="#" id="footerLinux">ASIK untuk Linux (.deb/.rpm/AppImage)</a>
+        <a href="#kontak">Butuh bantuan?</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2025</span> ASIK — Administrasi Bukti Fisik. Seluruh hak cipta dilindungi.</span>
+      <span>Dibuat untuk sekolah Indonesia.</span>
+    </div>
+  </footer>
+
+  <a class="back-top" href="#beranda" aria-label="Kembali ke atas">↑</a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
