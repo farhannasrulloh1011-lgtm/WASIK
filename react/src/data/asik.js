@@ -50,8 +50,8 @@ export const asik = {
     title: "Administrasi Bukti Fisik Jadi Cepat, Rapi, dan Siap Cetak.",
     lead: "Gerbang resmi untuk mengunduh **ASIK** versi aplikasi desktop. Kelola Surat Perintah Jalan, honorarium, BKU, LPJ, dan dokumen SPJ BOS dari satu tempat — tanpa ribet.",
     secondary: "Lihat semua platform →",
-    ctaFallback: "Download untuk Windows",
-    meta: ["Windows · macOS · Linux", "Gratis untuk sekolah"],
+    ctaFallback: "Coming soon",
+    meta: ["Windows · macOS · Linux"],
     caption: ["Pemberkasan otomatis", "Siap arsip & cetak"],
     /* teks pada kartu melayang di showcase (di bawah, dari file AppDemo.jsx) */
     showcase: {
@@ -136,7 +136,7 @@ export const asik = {
         title: "ASIK untuk Windows",
         format: "File Installer (.exe)",
         specs: ["Windows 10 / 11 (64-bit)", "RAM minimal 4 GB", "Ruang kosong ±500 MB"],
-        cta: "Download .exe",
+        cta: "Coming soon",
         style: "primary",
         ext: ".exe",
         note: "Jalankan installer, lalu buka ASIK dari Start Menu. Bila SmartScreen muncul: *More info → Run anyway*."
@@ -147,7 +147,7 @@ export const asik = {
         title: "ASIK untuk macOS",
         format: "Disk Image (.dmg)",
         specs: ["macOS 12 Monterey ke atas", "Intel & Apple Silicon (universal)", "Ruang kosong ±500 MB"],
-        cta: "Download .dmg",
+        cta: "Coming soon",
         style: "secondary",
         ext: ".dmg",
         note: "Seret ASIK ke folder Applications. Bila ditolak Gatekeeper: klik kanan aplikasi → *Open*."
@@ -158,7 +158,7 @@ export const asik = {
         title: "ASIK untuk Linux",
         format: ".deb · .rpm · AppImage",
         specs: ["Ubuntu 20.04+ / Debian 11+", "Fedora / RHEL (.rpm)", "Distro lain via AppImage"],
-        cta: "Download Linux",
+        cta: "Coming soon",
         style: "secondary",
         ext: ".deb/.rpm/AppImage",
         note: "Untuk AppImage: `chmod +x ASIK.AppImage` lalu jalankan. Paket .deb/.rpm ikuti manajer paket Anda."

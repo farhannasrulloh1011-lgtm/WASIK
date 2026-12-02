@@ -41,8 +41,8 @@ export const arb = {
     title: "Analisis Rapor Keuangan Sekolah Jadi Otomatis dan Valid.",
     lead: "Gerbang resmi untuk mengunduh **ARB** versi aplikasi desktop. Olah data anggaran dan realisasi di lembar kerja serupa Excel: angka terhitung sendiri, selisih langsung terlihat, dan rapor siap dicetak.",
     secondary: "Lihat semua platform →",
-    ctaFallback: "Download untuk Windows",
-    meta: ["Windows · macOS · Linux", "Gratis untuk sekolah"],
+    ctaFallback: "Coming soon",
+    meta: ["Windows · macOS · Linux"],
     caption: ["Perhitungan otomatis", "Rapor siap cetak"],
     /* isi kartu-kartu di dalam showcase logo Excel (ExcelShowcase.jsx) */
     showcase: {
@@ -136,7 +136,7 @@ export const arb = {
         title: "ARB untuk Windows",
         format: "File Installer (.exe)",
         specs: ["Windows 10 / 11 (64-bit)", "RAM minimal 4 GB", "Ruang kosong ±400 MB"],
-        cta: "Download .exe",
+        cta: "Coming soon",
         style: "primary",
         ext: ".exe",
         note: "Jalankan installer, lalu buka ARB dari Start Menu. Bila SmartScreen muncul: *More info → Run anyway*."
@@ -147,7 +147,7 @@ export const arb = {
         title: "ARB untuk macOS",
         format: "Disk Image (.dmg)",
         specs: ["macOS 12 Monterey ke atas", "Intel & Apple Silicon (universal)", "Ruang kosong ±400 MB"],
-        cta: "Download .dmg",
+        cta: "Coming soon",
         style: "secondary",
         ext: ".dmg",
         note: "Seret ARB ke folder Applications. Bila ditolak Gatekeeper: klik kanan aplikasi → *Open*."
@@ -158,7 +158,7 @@ export const arb = {
         title: "ARB untuk Linux",
         format: ".deb · .rpm · AppImage",
         specs: ["Ubuntu 20.04+ / Debian 11+", "Fedora / RHEL (.rpm)", "Distro lain via AppImage"],
-        cta: "Download Linux",
+        cta: "Coming soon",
         style: "secondary",
         ext: ".deb/.rpm/AppImage",
         note: "Untuk AppImage: `chmod +x ARB.AppImage` lalu jalankan. Paket .deb/.rpm ikuti manajer paket Anda."
