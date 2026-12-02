@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 /*
   base: "./"  → hasil `npm run build` bisa disajikan dari subfolder mana pun
@@ -8,7 +9,7 @@ import react from "@vitejs/plugin-react";
 */
 export default defineConfig({
   base: "./",
-  plugins: [react()],
+  plugins: [tailwindcss(), react()],
   server: { port: 5180, host: true, open: false },
   build: { outDir: "dist", assetsDir: "assets", cssCodeSplit: false, target: "es2020" }
 });

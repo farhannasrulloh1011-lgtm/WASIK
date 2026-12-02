@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-mode="asik">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,7 +14,32 @@
   <meta property="og:locale" content="id_ID" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%238ed0ff'/%3E%3Cstop%20offset='.5'%20stop-color='%233b7de0'/%3E%3Cstop%20offset='1'%20stop-color='%230046bd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='17'%20fill='url%28%23g%29'/%3E%3Cpath%20d='M32%2016%2019.5%2045.5h5.4l2.5-6.1h9.2l2.5%206.1h5.4L32%2016Zm-3.3%2018.6%203.3-8%203.3%208h-6.6Z'%20fill='%23fff'/%3E%3Cpath%20d='M15%2038.5c5.6%204.6%2013.2%206.6%2021%205.4'%20stroke='rgba%28255%2C255%2C255%2C.6%29'%20stroke-width='2.4'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- Ikon tab & layar iOS: PNG asli hasil olah logo (lihat react/public/).
+       Ditukar sesuai mode oleh skrip pra-cetak ini + useMode.jsx. -->
+  <link rel="icon" type="image/png" href="./favicon-asik.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-asik.png" />
+
+  <!--
+    PRA-CETAK MODE: baca preferensi mode (ASIK/ARB) SEBELUM React berjalan
+    supaya tidak ada kedip warna biru→hijau. useMode.jsx mengambil alih
+    setelah mount ( berikut judul tab, description, theme-color, favicon ).
+  -->
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("wasik:mode");
+        if (m !== "arb") m = "asik";
+        document.documentElement.dataset.mode = m;
+        var ic = document.querySelector('link[rel="icon"]');
+        if (ic) ic.setAttribute("href", "./favicon-" + m + ".png");
+        var ap = document.querySelector('link[rel="apple-touch-icon"]');
+        if (ap) ap.setAttribute("href", "./apple-touch-" + m + ".png");
+      } catch (e) {
+        document.documentElement.dataset.mode = "asik";
+      }
+    })();
+  </script>
+
 </head>
 <body>
   <div id="root"></div>

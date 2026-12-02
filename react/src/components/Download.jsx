@@ -1,18 +1,29 @@
 import Icon from "./Icon";
 import Rich from "./Rich";
 import SectionHead from "./SectionHead";
-import { download, config } from "../data/site";
-import { resolveDownload } from "../lib/platform";
+import { useContent } from "../hooks/useMode";
+import { resolveDownload, formatDate } from "../lib/platform";
 
-export default function Download({ platform }) {
+/*
+  Section Download — tata letak identik di kedua mode.
+  Yang berbeda hanya isi (content.download/config mode aktif) dan sumber
+  berkas: release GitHub mode itu, lalu cadangan manifest, lalu #download.
+*/
+export default function Download({ platform, release }) {
+  const content = useContent();
+  const { download, config } = content;
+  const releases = {};
+  for (const p of download.platforms) releases[p.key] = resolveDownload(p.key, release, config);
+  const live = Object.values(releases).some(r => r.source === "release");
+
   return (
     <section className="section" id="download">
-      <div className="container">
+      <div className="wrap">
         <SectionHead eyebrow={download.eyebrow} title={download.title} lead={download.lead} />
 
         <div className="download-grid">
           {download.platforms.map(p => {
-            const dl = resolveDownload(p.key);
+            const dl = releases[p.key];
             const mine = platform === p.key;
             return (
               <article key={p.key} className={"download-card reveal" + (mine ? " is-mine" : "")}>
@@ -32,9 +43,22 @@ export default function Download({ platform }) {
                   ))}
                 </ul>
 
-                <a className={"btn btn-" + p.style + " btn-block"} href={dl.href} title={dl.title}>
+                <a
+                  className={"btn btn-" + p.style + " btn-block"}
+                  href={dl.href}
+                  title={dl.title}
+                  data-ready={dl.ready ? "1" : "0"}
+                >
                   <Icon name="download" className="ic" /> {p.cta}
                 </a>
+
+                {dl.source === "release" && (
+                  <p className="dl-source muted small center">
+                    <Icon name="spark" className="ic-xs" />{" "}
+                    {dl.tag} · {formatDate(dl.date) || "rilis terbaru"}
+                    {dl.downloads > 0 ? ` · ${dl.downloads}× unduhan` : ""}
+                  </p>
+                )}
 
                 <p className="muted small center">
                   <Rich text={p.note} />
@@ -63,7 +87,18 @@ export default function Download({ platform }) {
               ))}
             </ul>
             <p className="muted small">
-              Teks ini diubah lewat <code>src/data/site.js</code> → <code>config.changelog</code>.
+              {live ? (
+                <>
+                  Berkas diambil dari release GitHub <code>{config.github.repo}</code>. Teks catatan
+                  versi diubah lewat <code>src/data/{content.id}.js</code> →{" "}
+                  <code>config.changelog</code>.
+                </>
+              ) : (
+                <>
+                  Belum ada release terpasang — tautan memakai cadangan. Isi <code>config.github</code>{" "}
+                  dan <code>config.platforms[*].url</code> di file data mode ini.
+                </>
+              )}
             </p>
           </div>
         </details>

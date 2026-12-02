@@ -26,6 +26,32 @@ const paths = {
       <path d="M9 13h6" />
     </>
   ),
+  /* --- dipakai mode ARB --- */
+  sheet: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 9h18M3 14h18M9 9v11M15 9v11" />
+    </>
+  ),
+  formula: (
+    <>
+      <path d="M17 5H7.5L13 12 7.5 19H17" />
+      <path d="M20 9.5h-4M20 14.5h-4" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M4 20V4M4 20h16" />
+      <path d="M8 20v-6M12.5 20V8M17 20v-9" />
+    </>
+  ),
+  validate: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.5 12.5 2.4 2.4 4.6-5.4" />
+    </>
+  ),
+  spark: <path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z" />,
   printer: (
     <>
       <path d="M6 9V3h12v6" />

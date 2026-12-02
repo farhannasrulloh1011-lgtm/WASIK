@@ -14,3 +14,6 @@ npm-debug.log*
 # aset desain mentah (besar: PSD/EPS/JPG stok) & proses sementara
 Design/
 .preview/
+
+# harness sementara untuk cek visual (boleh dihapus kapan saja)
+react/.scratch/

@@ -1,10 +1,12 @@
 import Rich from "./Rich";
-import { about } from "../data/site";
+import { useContent } from "../hooks/useMode";
 
 export default function About() {
+  const { about } = useContent();
+
   return (
     <section className="section section-alt" id="tentang">
-      <div className="container about-grid">
+      <div className="wrap about-grid">
         <div className="reveal">
           <span className="eyebrow">{about.eyebrow}</span>
           <h2>{about.title}</h2>

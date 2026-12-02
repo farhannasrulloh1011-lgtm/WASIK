@@ -1,4 +1,7 @@
-import { hero, brand } from "../data/site";
+import { asik } from "../data/asik";
+
+/* komponen lama (tidak dipakai di halaman saat ini) — ikut sumber data mode ASIK */
+const { hero, brand } = asik;
 
 /** Mockup laptop + daftar berkas (murni dekoratif, aria-hidden di Hero). */
 export default function LaptopMock() {

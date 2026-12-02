@@ -1,11 +1,13 @@
 import Icon from "./Icon";
 import SectionHead from "./SectionHead";
-import { features, featuresHead } from "../data/site";
+import { useContent } from "../hooks/useMode";
 
 export default function Features() {
+  const { features, featuresHead } = useContent();
+
   return (
     <section className="section" id="layanan">
-      <div className="container">
+      <div className="wrap">
         <SectionHead align="left" {...featuresHead} />
 
         <div className="features-grid">

@@ -1,21 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "./Icon";
 import Rich from "./Rich";
-import { contact, config } from "../data/site";
-
-const initial = {
-  nama: "",
-  kontak: "",
-  topik: contact.topics[0],
-  pesan: ""
-};
+import { useContent, useMode } from "../hooks/useMode";
 
 export default function Contact() {
-  const [form, setForm] = useState(initial);
+  const { contact } = useContent();
+  const { mode } = useMode();
+
+  /* nilai awal stabil; topik default ikut data mode */
+  const makeInitial = () => ({ nama: "", kontak: "", topik: contact.topics[0], pesan: "" });
+
+  const [form, setForm] = useState(makeInitial);
   const [note, setNote] = useState({ kind: "", text: "" });
   const [busy, setBusy] = useState(false);
 
   const set = name => e => setForm(f => ({ ...f, [name]: e.target.value }));
+
+  /* mode berganti -> isi form & pesan status dibersihkan agar tidak tertukar */
+  useEffect(() => {
+    setForm({ nama: "", kontak: "", topik: contact.topics[0], pesan: "" });
+    setNote({ kind: "", text: "" });
+  }, [mode, contact.topics]);
 
   const channels = [
     {
@@ -47,10 +52,10 @@ export default function Contact() {
       return;
     }
 
-    const endpoint = config.contact.formEndpoint;
+    const endpoint = contact.formEndpoint;
     if (!endpoint) {
       setNote({ kind: "ok", text: contact.messages.demo(nama) });
-      setForm(initial);
+      setForm(makeInitial());
       return;
     }
 
@@ -64,7 +69,7 @@ export default function Contact() {
       });
       if (!res.ok) throw new Error("Gagal mengirim");
       setNote({ kind: "ok", text: contact.messages.sent(nama) });
-      setForm(initial);
+      setForm(makeInitial());
     } catch {
       setNote({ kind: "err", text: contact.messages.failed });
     } finally {
@@ -74,7 +79,7 @@ export default function Contact() {
 
   return (
     <section className="section section-alt" id="kontak">
-      <div className="container contact-grid">
+      <div className="wrap contact-grid">
         <div className="reveal">
           <span className="eyebrow">{contact.eyebrow}</span>
           <h2>
@@ -140,9 +145,12 @@ export default function Contact() {
             {note.text}
           </p>
 
-          <p className="muted small center">
-            <Rich text={contact.demoNote} />
-          </p>
+          {/* catatan "mode demo" hanya tampil bila formEndpoint belum diisi */}
+          {!contact.formEndpoint && (
+            <p className="muted small center">
+              <Rich text={contact.demoNote} />
+            </p>
+          )}
         </form>
       </div>
     </section>

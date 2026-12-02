@@ -1,0 +1,139 @@
+/* ==========================================================================
+   TOKEN MODE — diimpor TANPA layer (lihat styles/main.css).
+   SENGAJA unlayered: custom property milik kita harus MENANG atas stylesheet
+   eksternal yang disuntik aplikasi lain / lingkungan preview, karena
+   aturan tanpa layer selalu mengalahkan aturan ber-layer.
+   Blok ini berisi :root utama (mode ASIK) + override :root[data-mode] per mode.
+   ========================================================================== */
+/* --- /* global:root --- */
+:root{
+  /* ===================================================================
+     TOKEN WARNA YANG DI-GANTI PER MODE  (override: styles/modes.css)
+     Triplek RGB dipakai untuk semua rgba() turunannya, jadi SATU variabel
+     mengubah halo, ring fokus, sapuan hover, dan garis tepi sekaligus.
+     Nilai di bawah = MODE ASIK (biru). Mode ARB = hijau (modes.css).
+     =================================================================== */
+  --primary-rgb:96,165,250;   /* aksen terang: tautan, ikon, garis tepi   */
+  --accent-rgb:147,197,253;   /* badge, chip, titik indikator             */
+  --cyan-rgb:152,230,230;     /* aksen sekunder                          */
+  --btn-top-rgb:59,130,246;   /* puncak gradien tombol CTA               */
+  --btn-dark-rgb:29,78,216;   /* dasar tombol CTA + bayangan berwarna    */
+  --glow-rgb:29,78,216;       /* bayangan berwarna                       */
+  --ui-ink-rgb:0,62,168;      /* aksen di dalam mockup UI terang         */
+  --veil-rgb:7,12,24;         /* gelap latar + veil di atas gambar ombak  */
+ --header-rgb:13,42,86;      /* kaca header: biru-navy, BUKAN hitam */
+ --header-a:.5;              /* alpha header saat diam                    */
+ --header-a-scrolled:.78;    /* alpha header saat halaman digulir         */
+ --header-tint:.36;          /* semburat warna mode di dalam header       */
+ --nav-rgb:10,32,68;         /* laci menu mobile                          */
+  --bg-veil-rgb:7,12,24;      /* alias lama, tetap dipakai beberapa rule  */
+  --bg-url:url("../assets/bg-blue-wavy.webp");
+
+  /* turunan siap pakai (ikut warna mode) */
+  --focus-ring:0 0 0 4px rgba(var(--primary-rgb),.18);
+  --tint-6:rgba(var(--primary-rgb),.06);
+  --tint-14:rgba(var(--primary-rgb),.14);
+  --tint-18:rgba(var(--primary-rgb),.18);
+  --tint-35:rgba(var(--primary-rgb),.35);
+
+  /* Brand — aksen terang untuk tema gelap; CTA pakai --btn-primary sendiri */
+  --accent:rgb(var(--accent-rgb));
+  --cyan:rgb(var(--cyan-rgb));
+
+  /* ===== TEMA GELAP (opsi 4) — latar wavy dibiarkan gelap =====
+     Veil #070c18 menutupi gambar supaya teks putih kontras aman;
+     warna veil-nya sengaja nyaris hitam, bukan biru, supaya biru gambar
+     yang menonjol itu tetap kelihatan sebagai brand. */
+  --bg-veil-rgb:7,12,24;
+  --bg-veil-top:.62;
+  --bg-veil-bottom:.74;
+
+  /* Teks & kaca di tema gelap. Hierarki terjaga: putih > #c9d6e8 > #a8bcd8. */
+  --text:#f4f8ff;
+  --text-body:#c9d6e8;
+  --muted:#a8bcd8;
+  --glass:rgba(255,255,255,.09);
+  --glass-strong:rgba(255,255,255,.14);
+  --glass-line:rgba(255,255,255,.20);
+  --glass-line-soft:rgba(255,255,255,.09);
+  --card:rgba(255,255,255,.07);
+  --surface-muted:rgba(255,255,255,.06);
+ --primary:rgb(var(--primary-rgb)); /* aksen terang untuk tautan/ikon, khas tema gelap */
+  --primary-dark:rgb(var(--accent-rgb));
+  --primary-soft:rgba(var(--primary-rgb),.16);
+  --primary-line:rgba(var(--primary-rgb),.35);
+ --btn-primary:rgb(var(--btn-dark-rgb)); /* tombol CTA tetap pekat supaya terlihat di latar gelap */
+  --btn-primary-hover:rgb(var(--btn-top-rgb));
+  --shadow-xs:0 1px 2px rgba(0,0,0,.25);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 34px -18px rgba(0,0,0,.55);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.3), 0 30px 60px -28px rgba(0,0,0,.6);
+  --shadow-primary:0 14px 30px -14px rgba(var(--glow-rgb),.6);
+
+  /* ===== Motion latar: rute ombak memutar =====
+     Pola gelombang berjalan TERUS di atas LINTASAN TERTUTUP dengan kecepatan
+     konstan — tidak pernah bolak-balik, jadi kesannya ombak "berputar di
+     belakang layar". MASK statis berperan sebagai GARIS PANTAI: bagian pola
+     yang melewatinya melembut hilang, lalu muncul lagi halus dari sisi
+     seberang rute. */
+  --rute-duration:26s;   /* waktu satu putaran penuh rute */
+  --rute-x:3.2%;         /* setengah lebar rute (simpangan horizontal) */
+  --rute-y:2.4%;         /* setengah tinggi rute (simpangan vertikal) */
+
+  --border:rgba(255,255,255,.14);
+  --ink:#f4f8ff;
+  --ink-soft:#dbe6f5;
+
+  --success:#34d399;
+  --danger:#f87171;
+
+  /* Bentuk & bayangan (lembut, berlapis) */
+  --radius:24px;
+  --radius-sm:16px;
+  --radius-xs:12px;
+  --blur:blur(18px) saturate(150%);
+
+  --max:1120px;
+  --ease:cubic-bezier(.22,.68,.28,1);
+}
+
+/* --- modes :root[data-mode="asik"] --- */
+:root[data-mode="asik"]{--bg-hue:0deg;--bg-sat:1;--bg-bri:1;--bg-con:1}
+
+/* --- modes :root[data-mode="arb"] --- */
+:root[data-mode="arb"]{--bg-hue:-80deg;--bg-sat:1.1;--bg-bri:.92;--bg-con:1.06}
+
+/* --- modes :root[data-mode="arb"] --- */
+:root[data-mode="arb"]{
+  /* aksen & tombol */
+  --primary-rgb:74,222,128;   /* #4ade80 — tautan/ikon di atas gelap */
+  --accent-rgb:134,239,172;   /* #86efac */
+  --cyan-rgb:110,231,183;     /* #6ee7b7 */
+  --btn-top-rgb:34,197,94;    /* puncak gradien CTA */
+  --btn-dark-rgb:21,128,61;   /* dasar CTA */
+  --glow-rgb:22,163,74;       /* bayangan berwarna */
+  --ui-ink-rgb:4,108,78;      /* aksen di dalam mockup UI terang */
+
+  /* latar: veil hijau-gelap + gambar ombak-hijau hasil putar hue */
+  --veil-rgb:6,17,12;
+  --bg-veil-rgb:6,17,12;
+  --bg-veil-top:.6;
+  --bg-veil-bottom:.72;
+}
+
+/* --- modes :root[data-mode="arb"] --- */
+:root[data-mode="arb"]{
+ --header-rgb:10,58,38;
+ --nav-rgb:7,44,29;
+ --header-a:.6;
+ --header-a-scrolled:.84;
+ --header-tint:.42;
+}
+
+/* --- modes :root[data-mode="asik"] --- */
+:root[data-mode="asik"]{
+ --header-rgb:13,42,86;
+ --nav-rgb:10,32,68;
+ --header-a:.58;
+ --header-a-scrolled:.82;
+ --header-tint:.36;
+}

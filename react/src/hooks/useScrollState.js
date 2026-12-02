@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { sectionOrder } from "../data/site";
+import { defaultMode, modeOf } from "../data/modes";
 
 const docTop = el => el.getBoundingClientRect().top + window.scrollY;
 
@@ -9,7 +9,8 @@ const docTop = el => el.getBoundingClientRect().top + window.scrollY;
  * Sengaja TANPA requestAnimationFrame: di tab yang tidak di-render Chrome,
  * rAF dibekukan, sedangkan bacaan ini cukup murah untuk dijalankan per event.
  */
-export default function useScrollState() {
+export default function useScrollState(order) {
+  const sectionOrder = order && order.length ? order : modeOf(defaultMode).sectionOrder;
   const [state, setState] = useState({
     scrolled: false,
     showTop: false,
@@ -33,6 +34,12 @@ export default function useScrollState() {
       }
 
       const next = { scrolled: y > 12, showTop: y > 500, active };
+
+      /* Bilah kemajuan scroll ditulis sebagai CSS var, bukan state React:
+         nilainya berubah tiap piksel, jadi lebih murah tanpa re-render. */
+      const max = document.documentElement.scrollHeight - h;
+      document.documentElement.style.setProperty("--sp", max > 0 ? (y / max).toFixed(4) : "0");
+
       setState(prev =>
         prev.scrolled === next.scrolled && prev.showTop === next.showTop && prev.active === next.active
           ? prev
@@ -49,7 +56,7 @@ export default function useScrollState() {
       window.removeEventListener("resize", read);
       window.removeEventListener("pageshow", read);
     };
-  }, []);
+  }, [sectionOrder]);
 
   return state;
 }

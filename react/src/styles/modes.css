@@ -1,0 +1,545 @@
+/* ==========================================================================
+   SAKELAR MODE & TEMA ARB
+   --------------------------------------------------------------------------
+   File ini TIDAK mengubah tampilan mode ASIK. Ia hanya:
+   1) menimpa token warna (triplet RGB) ketika <html data-mode="arb">,
+   2) menukar gambar latar (biru → hijau) + saringan rupa,
+   3) menata sakelar mode, bilah kemajuan scroll, dan mark merek ARB,
+   4) membangun showcase hero mode ARB: logo MS Excel 3D melayang di atas
+      tumpukan dokumen — semua gaya .ex-* di bagian akhir file.
+
+   Palet ASIK = biru (#60a5fa / #1d4ed8) — nilainya tetap di global.css.
+   Palet ARB  = hijau Excel (#4ade80 / #15803d) — lihat blok di bawah.
+   ========================================================================== */
+
+/* ---------------- 1. TOKEN WARNA PER MODE ---------------- */
+
+/* Peralihan warna saat mode ditukar: HOT-menjadi-hijau terasa satu gerakan.
+   Dibatasi pada elemen besar supaya tidak membebani animasi lain. */
+:root[data-mode] html,
+:root[data-mode] body,
+html[data-mode] .site-header,
+html[data-mode] .section-alt,
+html[data-mode] .site-footer,
+html[data-mode] .btn,
+html[data-mode] .feature-card,
+html[data-mode] .download-card,
+html[data-mode] .about-card,
+html[data-mode] .contact-form,
+html[data-mode] .hero-caption,
+html[data-mode] .step,
+html[data-mode] .changelog{
+  transition:background-color .5s var(--ease), color .5s var(--ease),
+             border-color .5s var(--ease), box-shadow .5s var(--ease);
+}
+html[data-mode] body{transition:color .5s var(--ease)}
+
+/* GAMBAR LATAR
+   ASIK memakai berkas webp biru apa adanya (nilai global.css).
+   ARB: tekstur ombak yang sama diputar hue-nya ke hijau lewat filter pada
+   lapis penggerak — murah, tanpa duplikat berkas, dan tetap bergerak.
+   Dasar <html> ARB jadi gradien hijau-gelap + dua cahaya lembut, supaya
+   saat halaman dimuat atau di-overscroll tidak tampak citra biru. */
+html[data-mode="arb"] .bg-ocean-mover{
+  filter:hue-rotate(var(--bg-hue,0deg)) saturate(var(--bg-sat,1)) brightness(var(--bg-bri,1)) contrast(var(--bg-con,1));
+  transition:filter .5s var(--ease);
+}
+
+html[data-mode="arb"]{
+  background:
+    linear-gradient(180deg,rgba(var(--veil-rgb),.8),rgba(var(--veil-rgb),.9)),
+    radial-gradient(70% 55% at 18% 6%,rgba(var(--primary-rgb),.14),transparent 62%),
+    radial-gradient(60% 50% at 86% 94%,rgba(var(--cyan-rgb),.1),transparent 64%),
+    rgb(var(--veil-rgb));
+}
+
+/* ---------------- 2. BILAH KEMAJUAN SCROLL ----------------
+   useScrollState.js menulis --sp (0..1) langsung ke <html>. */
+.scroll-progress{
+  position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:0 2px 2px 0;
+  background:linear-gradient(90deg,rgb(var(--primary-rgb)),rgb(var(--cyan-rgb)));
+  transform:scaleX(var(--sp,0));transform-origin:0 50%;
+  opacity:0;transition:opacity .3s var(--ease);
+}
+.site-header .scroll-progress{opacity:.85}
+.site-header:not(.scrolled) .scroll-progress{opacity:.35}
+
+/* ---------------- 3. SAKELAR MODE (ASIK ⇄ ARB) ---------------- */
+.mode-switch{
+  position:relative;display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;
+  padding:4px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.25);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  --mi:0;
+}
+.mode-switch-knob{
+  position:absolute;top:4px;left:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;
+  background:linear-gradient(180deg,rgb(var(--btn-top-rgb)),rgb(var(--btn-dark-rgb)));
+  box-shadow:0 6px 16px -8px rgba(var(--glow-rgb),.8), inset 0 1px 0 rgba(255,255,255,.3);
+  transform:translateX(calc(var(--mi) * 100%));
+  transition:transform .42s var(--ease), background .45s var(--ease), box-shadow .45s var(--ease);
+}
+.mode-opt{
+  position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;
+  min-width:74px;padding:8px 14px;border:0;background:none;cursor:pointer;
+  border-radius:999px;color:var(--text-body);
+  font:inherit;font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;
+  transition:color .35s var(--ease);
+}
+.mode-opt + .mode-opt{margin-left:2px}
+.mode-opt:hover{color:#fff}
+.mode-opt.on{color:#fff}
+.mode-opt:focus-visible{outline:2px solid rgb(var(--primary-rgb));outline-offset:3px}
+.mode-glyph{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+
+/* penempatan sakelar di baris header:
+   merek (kiri) ... tautan, sakelar mode, lalu tombol hamburger (kanan) */
+.nav-wrap .brand{order:1}
+.nav-wrap .nav-links{order:2}
+.nav-wrap .mode-switch{order:3;flex:0 0 auto;margin-left:auto}
+.nav-wrap .nav-toggle{order:4}
+@media(min-width:881px){
+  .nav-wrap .nav-links{margin-left:auto}
+  .nav-wrap .mode-switch{margin-left:18px}
+}
+
+/* layar sempit: glyph disembunyikan, tombol tetap terbaca */
+@media(max-width:560px){
+  .mode-glyph{display:none}
+  .mode-opt{min-width:54px;padding:7px 10px;font-size:11.5px;letter-spacing:.05em}
+}
+@media(max-width:480px){
+  .brand-text small{display:none}      /* tagline turun, sakelar tetap utuh */
+  .nav-wrap{gap:10px}
+}
+
+/* logo merek: <img> per mode (brand.logo di data) — CSS tidak memilih lagi,
+   hanya mengatur ukuran (lihat .brand-mark di global.css). */
+
+/* pelengkap baris "sumber berkas" di kartu download */
+.ic-xs{width:13px;height:13px;vertical-align:-2px}
+.dl-source{margin:10px 0 0;display:flex;align-items:center;justify-content:center;gap:6px}
+.dl-source .ic-xs{stroke:currentColor;fill:none;stroke-width:1.6}
+
+/* penanda mode pada header: garis bawah tipis warna mode */
+.site-header::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(var(--primary-rgb),.5),transparent);
+  opacity:.7;
+}
+
+/* (mark merek tidak lagi memakai sprite — BrandMark.jsx hanya render <img>) */
+
+/* ---------------- 5. KULIT HIJAU UNTUK MOCKUP UI TERANG ----------------
+   Showcase ASIK (jendela aplikasi) dan AppDemo ikut menemani:
+   jendela "asli" diลายน้ำ tetap terang, tetapi aksen/bagianya hijau. */
+html[data-mode="arb"] .sw-ico.active,
+html[data-mode="arb"] .app-demo .side-btn.active{color:rgb(var(--ui-ink-rgb))}
+html[data-mode="arb"] .sw-bar{background:rgba(6,24,16,.62)}
+html[data-mode="arb"] .app-window{
+  box-shadow:
+    0 36px 60px -20px rgba(2,10,6,.68),
+    0 2px 0 rgba(255,255,255,.12) inset,
+    0 -20px 40px var(--tint-6) inset;
+}
+html[data-mode="arb"] .sw-tag.ok,
+html[data-mode="arb"] .tag.ok{color:rgb(var(--ui-ink-rgb));background:rgba(var(--ui-ink-rgb),.12)}
+html[data-mode="arb"] .sw-row em{color:rgb(var(--ui-ink-rgb))}
+/* Header & laci menu = KACA BERWARNA, bukan hitam.
+   --header-rgb  : dasar gelap yang masih ada hue mode-nya
+   --header-tint : kuatnya semburat warna mode (radial + linear di ::before) */
+
+html[data-mode="arb"] .fc-in{
+  background:linear-gradient(145deg,rgba(6,44,28,.7),rgba(4,26,17,.55));
+  border-color:rgba(var(--primary-rgb),.22);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-mode="arb"] .site-header,
+  html[data-mode="arb"] .badge,
+  html[data-mode="arb"] .btn-secondary,
+  html[data-mode="arb"] .feature-card,
+  html[data-mode="arb"] .about-card,
+  html[data-mode="arb"] .download-card,
+  html[data-mode="arb"] .contact-form,
+  html[data-mode="arb"] .step,
+  html[data-mode="arb"] .changelog,
+  html[data-mode="arb"] .hero-caption,
+  html[data-mode="arb"] .berkas,
+  html[data-mode="arb"] .back-top,
+  html[data-mode="arb"] .section-alt,
+  html[data-mode="arb"] .app-bar,
+  html[data-mode="arb"] .file-row,
+  html[data-mode="arb"] .nav-links{background:rgba(var(--nav-rgb),.94)}
+}
+html[data-mode="arb"] .contact-form select option{background:#08150f;color:var(--text)}
+
+/* ==========================================================================
+   6. SHOWCASE MODE ARB — LOGO MS EXCEL 3D + TUMPUKAN DOKUMEN
+   --------------------------------------------------------------------------
+   Tata letak luar meniru .showcase (ASIK): kotak 1.12:1, miring mengikuti
+   mouse lewat --rx/--ry/--mx/--my dari useParallax, kartu kaca melayang
+   memakai kelas .float-chip yang sudah ada.
+   ========================================================================== */
+.excel{
+  --ex-w:46%;              /* lebar balok Excel (relatif terhadap panggung) */
+  /* pose istirahat: sama seperti showcase ASIK, miring ke kiri-bawah */
+  --rx:-7deg;--ry:-13deg;
+  --ex-rx:0deg;--ex-ry:0deg;   /* tambahan pose saat hover (dihitung di bawah) */
+  position:relative;width:min(560px,100%);aspect-ratio:1.12;margin-inline:auto;
+  perspective:1300px;isolation:isolate;
+}
+.excel > *{transform-style:preserve-3d}
+
+/* halo hijau di belakang_logo  */
+.ex-glow{
+  position:absolute;inset:8% 6% 12%;z-index:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 44% 42%,rgba(var(--primary-rgb),.34),rgba(16,185,129,.16) 46%,transparent 74%);
+  filter:blur(20px);
+  transform:translate3d(calc(var(--mx,0) * -16px),calc(var(--my,0) * -12px),0) scale(var(--ex-gs,1));
+  transition:transform .5s var(--ease),filter .5s var(--ease);
+}
+/* bayangan lantai: mengecil + kabur saat balok terangkat */
+.ex-shadow{
+  position:absolute;left:50%;bottom:5%;width:52%;height:7%;z-index:0;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,0) 72%);
+  filter:blur(7px);
+  transform:translateX(-50%) scale3d(var(--ex-ss,1),1,1);
+  transition:transform .45s var(--ease),opacity .45s var(--ease);
+}
+.ex-tilt{
+  position:absolute;inset:0;z-index:2;
+  transform:rotateX(calc(var(--rx,0deg) + var(--ex-rx))) rotateY(calc(var(--ry,0deg) + var(--ex-ry)));
+  transform-style:preserve-3d;
+  transition:transform .2s ease-out;
+}
+
+/* ---- tumpukan dokumen di belakang logo ----
+   Empat lembar "tertidur" (rotateX ~66deg) bertingkat dalam sumbu Z,
+   di bawah + sedikit ke kiri dari balok, sehingga logo tampak["
+   mengambang di atas tumpukan berkas"].  Saat hover, lembar membuka
+   seperti kartu/fliseder (fan-out). */
+.ex-stack{
+  position:absolute;inset:0;z-index:1;
+  transform:translate3d(-4%,-9%,-78px);
+  animation:exStack 13s ease-in-out infinite;
+}
+@keyframes exStack{
+  0%,100%{transform:translate3d(-4%,-9%,-78px)}
+  50%{transform:translate3d(-3%,-11%,-72px)}
+}
+.ex-doc{
+  position:absolute;left:50%;top:46%;
+  width:38%;height:52%;
+  margin:-25% 0 0 -18.5%;
+  --n:1;
+  transform:
+    translate3d(calc(var(--dx,0px) + var(--mx,0) * var(--pd,14px)),
+                calc(var(--dy,0px) + var(--my,0) * var(--pd,14px)),
+                calc(-34px - var(--n) * 26px))
+    rotateX(62deg) rotateZ(calc(var(--rot,0deg)));
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease);
+  border:1px solid rgba(var(--primary-rgb),.3);
+  border-start-start-radius:12px;
+  box-shadow:0 10px 22px -14px rgba(var(--glow-rgb),.55);
+  background:linear-gradient(180deg,#ffffff,#eefdf4);   /* kertas */
+  padding:11px 10px;
+}
+.ex-doc::before{
+  /* kepala berkas hijau */
+  content:"";position:absolute;inset:0 0 auto;height:18%;border-radius:12px 12px 0 0;
+  background:linear-gradient(90deg,rgba(22,101,52,.92),rgba(21,128,61,.92));
+}
+.ex-doc em{
+  position:absolute;left:10px;top:8px;width:36%;height:5px;border-radius:99px;background:rgba(255,255,255,.85);
+}
+.ex-doc-line{
+  position:absolute;left:10px;height:4.5px;border-radius:99px;
+  background:linear-gradient(90deg,rgba(21,128,61,.42),rgba(21,128,61,.08));
+}
+.ex-doc-line:nth-of-type(1){top:46%}
+.ex-doc-line:nth-of-type(2){top:58%}
+.ex-doc.d1{--dx:-52px;--dy:-10px;--rot:-10deg;--pd:16px}
+.ex-doc.d2{--dx:-18px;--dy:-4px;--rot:-3deg;--pd:12px}
+.ex-doc.d3{--dx:16px;--dy:4px;--rot:5deg;--pd:10px}
+.ex-doc.d4{--dx:50px;--dy:10px;--rot:11deg;--pd:8px}
+.ex-stamp{
+  position:absolute;right:7px;bottom:7px;font-size:7.5px;font-weight:800;letter-spacing:.1em;
+  padding:2px 6px;border-radius:5px;border:1.5px solid rgba(var(--ui-ink-rgb),.5);
+  color:rgb(var(--ui-ink-rgb));transform:rotate(-8deg);opacity:.75;
+}
+.ex-stamp.warn{border-color:rgba(180,83,9,.55);color:#b45309}
+
+/* ---- balok logo Excel ---- */
+.ex-logo{
+  position:absolute;left:50%;top:44%;width:var(--ex-w);aspect-ratio:4/4.6;
+  margin:0 0 0 calc(var(--ex-w) / -2);translate:0 -50%;z-index:2;
+  transform:translateZ(34px) scale3d(1,1,1);
+  transition:transform .5s var(--ease),filter .5s var(--ease);
+}
+.ex-face{
+  position:absolute;inset:0;z-index:3;border-radius:16px;overflow:hidden;
+  background:linear-gradient(155deg,#1e9b63 0%,#0f7a4c 48%,#0a5c3a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -14px 26px rgba(0,0,0,.28),
+    0 26px 45px -20px rgba(2,12,8,.7);
+  display:flex;flex-direction:column;
+}
+/* dinding samping: ketebalan balok */
+.ex-side{
+  position:absolute;backface-visibility:hidden;
+  background:linear-gradient(180deg,rgba(3,52,33,.85),rgba(2,34,22,.9));
+  opacity:.55;transition:opacity .45s var(--ease);
+}
+.ex-side-b{
+  left:0;right:0;bottom:0;height:26px;
+  transform-origin:center bottom;transform:rotateX(-90deg) translateZ(-13px);
+  border-radius:0 0 8px 8px;
+}
+.ex-side-r{
+  top:0;bottom:0;right:0;width:20px;
+  transform-origin:right center;transform:rotateY(90deg) translateZ(-10px);
+  background:linear-gradient(90deg,rgba(2,34,22,.9),rgba(3,52,33,.8));
+  border-radius:0 8px 8px 0;
+}
+.ex-side-l{
+  top:0;bottom:0;left:0;width:20px;
+  transform-origin:left center;transform:rotateY(-90deg) translateZ(-10px);
+  background:#093d26;
+  border-radius:8px 0 0 8px;
+}
+.ex-back{
+  inset:0;position:absolute;z-index:1;border-radius:16px;background:#06301f;
+  transform:translateZ(-26px);
+}
+/* kotak mode #06301f. */
+
+/* baris judul jendela */
+.ex-bar{
+  display:flex;align-items:center;gap:4px;padding:7px 9px 6px;
+  background:rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.18);
+}
+.ex-bar i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55)}
+.ex-bar i:nth-child(1){background:#fb7185}
+.ex-bar i:nth-child(2){background:#fbbf24}
+.ex-bar i:nth-child(3){background:#a7f3d0}
+.ex-bar b{margin-left:5px;font-size:8.5px;font-weight:700;color:#eafff4;letter-spacing:.02em}
+
+/* batang rumus: hal paling "spreadsheet" dari logo ini */
+.ex-formula{
+  display:flex;align-items:center;gap:5px;padding:5px 9px;
+  background:rgba(255,255,255,.2);
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+.ex-formula span{font-size:7px;font-weight:800;font-style:italic;color:#d7ffe9;opacity:.9}
+.ex-formula em{
+  font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:7.5px;color:#f2fff8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ex-formula b{
+  margin-left:auto;font-size:7.5px;font-weight:800;color:#ecfdf5;
+  background:rgba(4,72,46,.5);padding:2px 6px;border-radius:99px;white-space:nowrap;
+}
+
+/* kisi sel: kolom nomor baris + A..D */
+.ex-grid{
+  flex:1;min-height:0;display:grid;
+  grid-template-columns:15px repeat(4,1fr);
+  grid-auto-rows:minmax(0,1fr);
+  gap:2px;padding:7px 9px 6px;
+}
+/* baris = pembungkus logik saja; anak-anaknya langsung jadi sel grid */
+.ex-rowcells{display:contents}
+.ex-corner,.ex-colhead,.ex-rowhead{
+  display:grid;place-items:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(3,44,28,.5);color:#c9f3dc;
+  border-radius:3px;font-weight:700;text-align:center;
+}
+.ex-corner{width:12px;height:9px;background:rgba(255,255,255,.25)}
+.ex-colhead span{font-size:7.5px;font-weight:700;letter-spacing:.02em}
+.ex-rowhead span{font-size:7px;opacity:.85}
+.ex-cell{
+  position:relative;border-radius:3px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(var(--primary-rgb),.28);
+}
+.ex-cell.on{background:rgba(var(--cyan-rgb),.22);border-color:rgba(var(--cyan-rgb),.5)}
+.ex-cell b{
+  /* nilai angka (rupiah ringkas) */
+  position:absolute;left:3px;bottom:2.5px;
+  font-size:6.5px;font-weight:700;letter-spacing:-.02em;color:rgba(240,255,248,.9);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.ex-cell.note{background:rgba(255,255,255,.14)}
+.ex-cell.note i{
+  /* batang progres halus:lebarnya dari --w (0..1) di JSX */
+  position:absolute;left:3px;right:3px;top:50%;height:2.5px;margin-top:-1.5px;border-radius:99px;
+  background:rgba(4,57,38,.42);
+  transform-origin:left center;transform:scaleX(var(--w,.62));
+}
+.ex-cell.sum{
+  background:linear-gradient(180deg,rgba(var(--primary-rgb),.38),rgba(var(--primary-rgb),.2));
+  border-color:rgba(var(--primary-rgb),.6);
+}
+.ex-cell.sum i{
+  position:absolute;left:3px;right:3px;top:50%;height:3px;margin-top:-1.5px;border-radius:99px;
+  background:#eaffef;
+  transform-origin:left center;transform:scaleX(var(--w,.62));
+}
+/* baris yang sedang "dihitung": menyala bergelombang, hanya saat hover */
+.excel:hover .ex-cell.sum,
+.excel.is-hot .ex-cell.sum{animation:exCellGlow 2.2s var(--ease) calc(var(--r,0) * .22s) infinite}
+@keyframes exCellGlow{0%,100%{box-shadow:none}45%{box-shadow:0 0 0 2px rgba(var(--primary-rgb),.5)}}
+
+/* laci tempat tanda X */
+.ex-drawer{
+  position:absolute;left:-11%;bottom:0;width:25%;aspect-ratio:1/1.2;z-index:4;
+  rotate:-4deg;
+  display:grid;place-items:center;padding:10%;
+  clip-path:polygon(0% 16%,56% 0%,100% 12%,94% 92%,42% 100%,0% 88%);
+  background:linear-gradient(160deg,#12a15c,#0a6b3f);
+  box-shadow:-6px 12px 28px -10px rgba(3,40,25,.85);
+}
+.ex-drawer svg{display:block;width:74%;height:auto;aspect-ratio:1;overflow:visible}
+.ex-ribbon{
+  position:absolute;inset:8% 8% 10%;transform-origin:50% 50%;
+  stroke:rgba(255,255,255,.34);stroke-width:2;fill:none;stroke-dasharray:2 3;
+  animation:exRibbon 18s linear infinite;
+}
+.ex-x{fill:#eafff4}
+.ex-ticker{
+  position:absolute;width:20px;height:3px;top:5%;left:2%;border-radius:99px;
+  background:rgb(var(--primary-rgb));
+  box-shadow:14px 12px 0 -1px rgba(var(--cyan-rgb),.7),-4px 26px 0 -1px rgba(255,255,255,.5);
+  animation:exTicker 9s ease-in-out infinite;
+}
+@keyframes exTicker{0%,100%{translate:0 0;opacity:.75}50%{translate:4px -6px;opacity:1}}
+
+/* label "Microsoft Excel" di bawah laci */
+.ex-wordmark{
+  position:absolute;left:6%;bottom:1%;z-index:1;
+  font-size:8px;font-weight:700;letter-spacing:.14em;color:rgba(219,255,235,.55);
+}
+
+/* tab lembar di dasar balok */
+.ex-tabs{
+  display:flex;align-items:center;gap:5px;padding:6px 10px;
+  background:rgba(3,44,28,.4);border-top:1px solid rgba(255,255,255,.14);
+}
+.ex-tabs button{
+  font:inherit;font-size:7.5px;font-weight:700;letter-spacing:.02em;
+  color:#bfe9d2;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:5px 5px 0 0;padding:3px 7px;cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);
+}
+.ex-tabs [aria-selected="true"]{background:rgb(var(--primary-rgb));color:#04271a;border-color:transparent}
+.ex-tabs .ex-add{padding:2px 6px;font-size:11px;line-height:1;letter-spacing:0}
+
+/* sapuan kilau melintasi face — hanya saat hover */
+.ex-sweep{
+  position:absolute;inset:-20% -60%;z-index:5;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent 36%,rgba(255,255,255,.42) 50%,transparent 64%);
+  transform:translateX(-40%);
+}
+
+/* nomor baris: denyut bergiliran (delay dari --r yang diset JSX) */
+.ex-rowhead{opacity:.6}
+.excel:hover .ex-rowhead,
+.excel.is-hot .ex-rowhead{animation:exPulse 2.6s ease-in-out calc(var(--r,0) * .3s) infinite}
+@keyframes exPulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ---- panel intip: grafik realisasi, tumbuh saat hover ---- */
+.ex-peek{
+  position:absolute;right:1%;bottom:1%;top:auto;z-index:5;width:40%;
+  padding:12px 14px 11px;border-radius:16px;
+  background:linear-gradient(150deg,rgba(9,41,27,.86),rgba(4,22,15,.7));
+  border:1px solid rgba(var(--primary-rgb),.34);
+  box-shadow:0 20px 40px -16px rgba(2,12,8,.7),inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  opacity:0;
+  transform:translate3d(calc(var(--mx,0) * 20px),calc(var(--my,0) * 12px + 16px),96px) scale(.94);
+  transition:opacity .4s var(--ease),transform .45s var(--ease);
+}
+.ex-peek strong{display:block;font-size:9px;font-weight:650;color:#e6fff2;letter-spacing:.01em;margin-bottom:8px}
+.ex-bars{display:flex;align-items:flex-end;gap:6px;height:44px}
+.ex-bars i{
+  flex:1;height:var(--h);border-radius:5px 5px 2px 2px;
+  background:linear-gradient(180deg,rgb(var(--primary-rgb)),rgb(var(--cyan-rgb)));
+  box-shadow:0 0 14px -4px rgba(var(--primary-rgb),.7);
+  transform-origin:50% 100%;transform:scaleY(.1);
+  transition:transform .6s var(--ease) var(--d,0ms);
+}
+/* batang grafik: diam menyusut, tumbuh saat hover/is-hot (lihat blok bawah) */
+.ex-bars i:last-child{background:linear-gradient(180deg,#fff,rgb(var(--cyan-rgb)))}
+.ex-peek span{display:block;margin-top:8px;font-size:8.5px;color:rgba(233,255,246,.75)}
+
+/* ---- kartu kaca melayang ---- */
+.excel .fc-1,
+.excel .fc-2,
+.excel .fc-3{
+  transform:translate3d(calc(var(--mx,0) * var(--fx,-24px)),calc(var(--my,0) * var(--fy,-16px)),var(--fz,90px));
+}
+.excel .fc-1{--fx:-26px;--fy:-16px;--fz:96px}
+.excel .fc-2{--fx:22px;--fy:14px;--fz:60px}
+.excel .fc-3{--fx:-16px;--fy:14px;--fz:110px;bottom:4%}
+.excel .fc-tick{background:linear-gradient(135deg,#6ee7b7,rgb(var(--btn-dark-rgb)));box-shadow:0 2px 6px rgba(var(--glow-rgb),.45)}
+
+/* ================= HOVER: SEMUA BEREAKSI =================
+   Balok naik ke arah pengunjung (translateZ), dinding samping memendek
+   sehingga logo tampak "berputar" ke depan; tumpukan dokumen membuka;
+   sapuan kilau melewati face; panel grafik tumbuh; baris sel berdenyut. */
+.excel:hover{--rx:-4deg;--ry:-8deg;--ex-gs:1.08}
+.excel:hover .ex-logo{transform:translateZ(64px) scale3d(1.035,1.035,1.035)}
+.excel:hover .ex-side{opacity:.86}
+.excel:hover .ex-side-b{transform:rotateX(-90deg) translateZ(-6px)}
+.excel:hover .ex-side-r{transform:rotateY(90deg) translateZ(-4px)}
+.excel:hover .ex-side-l{transform:rotateY(-90deg) translateZ(-4px)}
+.excel:hover .ex-shadow{transform:translateX(-50%) scale3d(.86,1,1);opacity:.72}
+.excel:hover .ex-stack{transform:translate3d(-6%,-7%,-58px)}
+.excel:hover .ex-doc.d1{transform:translate3d(-70px,-18px,-92px) rotateX(62deg) rotateZ(-15deg)}
+.excel:hover .ex-doc.d2{transform:translate3d(-22px,-10px,-58px) rotateX(60deg) rotateZ(-6deg)}
+.excel:hover .ex-doc.d3{transform:translate3d(18px,4px,-38px) rotateX(57deg) rotateZ(7deg)}
+.excel:hover .ex-doc.d4{transform:translate3d(64px,14px,-20px) rotateX(55deg) rotateZ(14deg)}
+.excel:hover .ex-peek{opacity:1;transform:translate3d(calc(var(--mx,0) * 20px),calc(var(--my,0) * 12px),96px) scale(1)}
+.excel:hover .ex-sweep{animation:exSweep 1.25s var(--ease)}
+.excel:hover .ex-bars i{transform:scaleY(1)}
+.excel:hover .ex-drawer{transform:translateZ(14px)}
+.excel:hover .float-chip{--fz:130px}
+@keyframes exSweep{
+  0%{opacity:0;transform:translateX(-45%)}
+  22%{opacity:1}
+  100%{opacity:0;transform:translateX(45%)}
+}
+
+/* sentuhan: tanpa hover — pakai state .is-hot yang diset dari JS */
+.excel.is-hot{--rx:-4deg;--ry:-8deg}
+.excel.is-hot .ex-logo{transform:translateZ(52px) scale3d(1.02,1.02,1.02)}
+.excel.is-hot .ex-peek{opacity:1;transform:translate3d(0,0,96px) scale(1)}
+.excel.is-hot .ex-stack{transform:translate3d(-6%,-7%,-58px)}
+.excel.is-hot .ex-side{opacity:.86}
+.excel.is-hot .ex-bars i{transform:scaleY(1)}
+
+/* responsive: balok sedikit lebih besar di layar sempit, kartu disembunyikan */
+@media(max-width:560px){
+  .excel{width:min(400px,100%);aspect-ratio:1;--ex-w:56%}
+  .ex-grid{grid-template-columns:14px repeat(4,1fr);gap:1.5px;padding:6px}
+  .ex-colhead span,.ex-rowhead span{font-size:6.5px}
+  .ex-peek{width:62%;right:-2%;bottom:0}
+  .ex-doc{width:42%;height:52%}
+  .ex-doc.d1,.ex-doc.d4{display:none}
+  .fc-2{display:none}
+  .ex-wordmark{display:none}
+}
+@media(min-width:920px){
+  .excel{--ex-w:47%}
+}
+
+/* tangga aksesibilitas / hemat gerak */
+@media(prefers-reduced-motion:reduce){
+  .excel,.excel *{transition:none !important;animation:none !important}
+  .ex-peek{opacity:1;transform:translate3d(0,0,96px)}
+  .ex-bars i{transform:scaleY(1)}
+  .ex-rowhead{opacity:.85}
+  .ex-shadow{transform:translateX(-50%) scale3d(.92,1,1)}
+}

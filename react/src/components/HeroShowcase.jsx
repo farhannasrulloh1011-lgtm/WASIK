@@ -1,12 +1,13 @@
-import { useRef } from "react";
 import Icon from "./Icon";
+import useParallax from "../hooks/useParallax";
 
 /*
-  Showcase hero: jendela aplikasi ASIK yang miring 3D mengikuti gerakan
+  Showcase hero MODE ASIK: jendela aplikasi yang miring 3D mengikuti gerakan
   mouse (parallax), dikelilingi kartu kaca melayang. Murni CSS/SVG — tanpa
   gambar. Dekoratif (aria-hidden), tapi tetap terbaca sebagai "preview".
-  Gerakan mouse hanya aktif bila ada pendingin presisi (bukan sentuh) dan
-  prefers-reduced-motion tidak aktif; kalau tidak, tampil statis miring.
+  Logika parallax dipakai bersama dengan showcase ARB -> hooks/useParallax.js.
+  Teks di dalam showcase diambil dari data mode (hero.showcase) supaya
+  tidak ada string yang tercecer di komponen.
 */
 const ROWS = [
   { id: "SPJ-001", tag: "Arsip", tone: "ok", bar: null },
@@ -16,41 +17,20 @@ const ROWS = [
 ];
 
 const MENUS = ["file", "book", "folder", "printer"];
+const TICKS = ["✓", "✓", null];
 
-export default function HeroShowcase() {
-  const ref = useRef(null);
-
-  const onMove = e => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    const r = el.getBoundingClientRect();
-    if (!r.width) return;
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty("--ry", (x * 13).toFixed(2) + "deg");
-    el.style.setProperty("--rx", (-y * 9).toFixed(2) + "deg");
-    el.style.setProperty("--mx", x.toFixed(3));
-    el.style.setProperty("--my", y.toFixed(3));
-  };
-
-  const onLeave = () => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.setProperty("--ry", "0deg");
-    el.style.setProperty("--rx", "0deg");
-    el.style.setProperty("--mx", "0");
-    el.style.setProperty("--my", "0");
-  };
+export default function HeroShowcase({ text }) {
+  const { ref, onMouseMove, onMouseLeave } = useParallax({ tiltX: 9, tiltY: 13 });
+  const t = text || {};
+  const chips = t.chips || [];
 
   return (
     <div
       className="showcase"
       ref={ref}
       aria-hidden="true"
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
     >
       <div className="showcase-glow" />
 
@@ -59,7 +39,7 @@ export default function HeroShowcase() {
           <i className="sw-dot d1" />
           <i className="sw-dot d2" />
           <i className="sw-dot d3" />
-          <b>ASIK — Administrasi Bukti Fisik</b>
+          <b>{t.window || "ASIK — Administrasi Bukti Fisik"}</b>
           <span className="sw-ver">v1.0</span>
         </div>
 
@@ -74,8 +54,8 @@ export default function HeroShowcase() {
 
           <div className="sw-main">
             <div className="sw-head">
-              <strong>Daftar Berkas SPJ</strong>
-              <small>128 dokumen · siap cetak</small>
+              <strong>{t.head || "Daftar Berkas SPJ"}</strong>
+              <small>{t.sub || "128 dokumen · siap cetak"}</small>
             </div>
 
             <div className="sw-rows">
@@ -105,7 +85,7 @@ export default function HeroShowcase() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>Pemberkasan minggu ini</span>
+                <span>{t.chart || "Pemberkasan minggu ini"}</span>
               </div>
               <div className="sw-chips">
                 <span className="sw-chip ok">✓ Tersimpan</span>
@@ -116,21 +96,18 @@ export default function HeroShowcase() {
         </div>
       </div>
 
-      <div className="float-chip fc-1">
-        <span className="fc-in">
-          <b className="fc-tick">✓</b> SPJ-013 terbit
-        </span>
-      </div>
-      <div className="float-chip fc-2">
-        <span className="fc-in">
-          <b className="fc-tick">✓</b> Saldo BKU seimbang
-        </span>
-      </div>
-      <div className="float-chip fc-3">
-        <span className="fc-in">
-          <Icon name="folder" className="fc-ico" /> 128 dokumen siap arsip
-        </span>
-      </div>
+      {chips.map((label, i) => (
+        <div key={label} className={"float-chip fc-" + (i + 1)}>
+          <span className="fc-in">
+            {TICKS[i] ? (
+              <b className="fc-tick">{TICKS[i]}</b>
+            ) : (
+              <Icon name="folder" className="fc-ico" />
+            )}{" "}
+            {label}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

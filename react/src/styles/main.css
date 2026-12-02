@@ -1,0 +1,69 @@
+/* ==========================================================================
+   ENTRI GAYA TUNGGAL — HYBRID: Tailwind v4 + CSS kustom (Opsi A)
+   ------------------------------------------------------------
+   Urutan ini KRITIS (layer kaskade):
+   0. tokens.css             → TANPA layer (unlayered): semua custom property
+                               (:root utama + override per mode). Unlayered
+                               mengalahkan layer mana pun — token mode selalu
+                               menang atas stylesheet eksternal/injeksi luar.
+   1. "tailwindcss"         → mendeklarasikan urutan layer:
+                               theme → base (preflight) → components → utilities
+   2. global.css/modes.css  → dilapis ke layer(components): KALAH terhadap
+                               utilitas Tailwind, MENANG terhadap preflight.
+   Artinya: gaya kustom tetap jadi aturan dasar, dan kelas utilitas
+   (`p-4`, `bg-primary`, `min-[920px]:grid-cols-2`, ...) selalu menang
+   saat dipasang di JSX — tanpa perlu menyentuh CSS kustom.
+
+   ATURAN HYBRID:
+   - Perubahan/layout baru  → utilitas Tailwind langsung di JSX.
+   - Gaya kustom yang TIDAK bisa diekspresikan utilitas dengan rapi
+     (glass header, ::before tint, showcase 3D, sakelar mode, hue-rotate
+     latar) → tetap di global.css / modes.css.
+   - Jangan impor global.css/modes.css langsung dari JS — impor berkas ini.
+   ========================================================================== */
+
+@import "./tokens.css";
+@import "tailwindcss";
+@import "./global.css" layer(components);
+@import "./modes.css" layer(components);
+
+/* ==========================================================================
+   TOKEN → UTILITAS
+   Nilai memakai variabel mode yang sudah ada di global.css, sehingga
+   utilitas ikut berganti biru ⇄ hijau saat sakelar mode dipindah:
+     bg-primary / text-primary / border-primary  ← --primary-rgb (--color-* di mode)
+     bg-btn, text-btn-top                        ← gradien CTA
+     text-text / text-body / text-muted          ← hierarki teks tema gelap
+   ========================================================================== */
+@theme {
+  --color-primary: rgb(var(--primary-rgb));
+  --color-accent: rgb(var(--accent-rgb));
+  --color-cyanx: rgb(var(--cyan-rgb));
+  --color-ink: rgb(var(--ui-ink-rgb));
+  --color-veil: rgb(var(--veil-rgb));
+  --color-btn: rgb(var(--btn-dark-rgb));
+  --color-btn-top: rgb(var(--btn-top-rgb));
+
+  --color-text: var(--text);
+  --color-body: var(--text-body);
+  --color-muted: var(--muted);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-line: var(--glass-line);
+  --color-line-soft: var(--glass-line-soft);
+
+  /* kumpulan layout */
+  --spacing: 0.25rem;
+
+  /* font sinkron dengan font-family body di global.css */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial,
+    sans-serif;
+
+  /* BREAKPOINT: pakai default Tailwind (sm 640 / md 768 / lg 1024 / xl 1280)
+     + varian arbitrer untuk nilai warisan proyek:
+       max-[880px]:nav-list   → laci menu (& segala tampilan sempit <880)
+       min-[920px]:hero-cols  → hero/about/contact jadi 2 kolom
+       min-[760px]:footer-cols→ footer 3 kolom
+     (nilai lengkap: 480, 560, 700, 760, 881, 920, 960, 1000 px — lihat README)  */
+}

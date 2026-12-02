@@ -21,10 +21,11 @@ subfolder mana pun (GitHub Pages proyek, `/website/`, Netlify, Vercel) tanpa per
 
 ```
 react/
-├── index.html                  meta, OG, favicon (data-URI SVG)
+├── index.html                  meta, OG, favicon PNG per mode + skrip pra-cetak
+├── public/                     ★ logo asli + ikon per mode (olahan Design/Logo)
 ├── vite.config.js              base './', port 5180
 └── src/
-    ├── main.jsx                createRoot + StrictMode + import CSS
+    ├── main.jsx                createRoot + StrictMode + import styles/main.css
     ├── components/App.jsx      perakit halaman + 3 hook global
     ├── data/site.js            ★ SEMUA KONTE & KONFIGURASI DI SINI
     ├── lib/platform.js         deteksi OS + resolveDownload()
@@ -32,9 +33,13 @@ react/
     │   ├── usePlatform.js      OS pengunjung → windows|macos|linux|null
     │   ├── useScrollState.js   header buram, tombol ↑, menu aktif (1 listener)
     │   └── useReveal.js        munculkan .reveal + "sweep" penjaga
-    ├── styles/global.css       salinan css/style.css versi statis (prefiks html.js dihapus)
+    ├── styles/
+    │   ├── main.css            ★ ENTRI tunggal: Tailwind v4 + layer kaskade (hybrid Opsi A)
+    │   ├── tokens.css          token :root per mode — unlayered (menang atas injeksi luar)
+    │   ├── global.css          gaya kustom (glass, hero, kartu) — layer components
+    │   └── modes.css           override per mode + showcase ARB — layer components
     └── components/
-        ├── BrandMark.jsx       sprite <symbol id="asik-mark"> + <use>
+        ├── BrandMark.jsx       <img> logo asli per mode (public/logo-*.png)
         ├── Icon.jsx            15 ikon garis (stroke) satu tempat
         ├── Rich.jsx            **tebal** *miring* `kode` → elemen React
         ├── SectionHead.jsx     label hairline + judul + pengantar (align center|left)
