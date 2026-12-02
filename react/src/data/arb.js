@@ -134,12 +134,12 @@ export const arb = {
         key: "windows",
         icon: "windows",
         title: "ARB untuk Windows",
-        format: "File Installer (.exe)",
+        format: "Lembar Kerja (.xlsx)",
         specs: ["Windows 10 / 11 (64-bit)", "RAM minimal 4 GB", "Ruang kosong ±400 MB"],
         cta: "Coming soon",
         style: "primary",
-        ext: ".exe",
-        note: "Jalankan installer, lalu buka ARB dari Start Menu. Bila SmartScreen muncul: *More info → Run anyway*."
+        ext: ".xlsx",
+        note: "Buka berkas `.xlsx` di Excel (atau penampil spreadsheet). Format ARB adalah lembar kerja, bukan installer."
       },
       {
         key: "macos",
@@ -229,7 +229,7 @@ export const arb = {
     version: "v0.1.0",
     updated: "Rilis perdana",
     platforms: {
-      windows: { label: "Windows", match: "\\.exe$|\\.msi$", url: "", size: "±55 MB" },
+      windows: { label: "Windows", match: "\\.xlsx$", url: "", size: "±55 MB" },
       macos: { label: "macOS", match: "\\.dmg$|\\.pkg$", url: "", size: "±60 MB" },
       linux: {
         label: "Linux",

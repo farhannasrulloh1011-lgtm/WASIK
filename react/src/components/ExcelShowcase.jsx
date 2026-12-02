@@ -8,7 +8,6 @@ import useParallax from "../hooks/useParallax";
 
     • depan   : logo MS Excel 3D — balok hijau bersisi tebal, baris Rumus
                 (fx), kisi sel, tab lembar, laci bertanda "X"
-    • belakang: TUMPUKAN DOKUMEN — empat lembar kertas bertingkat di sumbu Z
     • hover   : balok naik ke arah pengunjung + sisi memendek (terasa
                 "berputar ke depan"), dokumen mengembang seperti dikibaskan,
                 kilau melewati face, panel grafik realisasi tumbuh,
@@ -17,6 +16,8 @@ import useParallax from "../hooks/useParallax";
   Gaya: src/styles/modes.css (blok `.excel` / `.ex-*`).
   Dekoratif: aria-hidden, tanpa tab-focus; diam bila prefers-reduced-motion.
 */
+
+/* (tumpukan dokumen di belakang logo DIHAPUS)
 
 /* Empat baris isi kisi — " " = sel kosong, n = batang tipis, s = sel TOTAL */
 const ROWS = [
@@ -31,12 +32,6 @@ const rupiah = n => (n >= 1000 ? `${(n / 1000).toFixed(1)} milyar` : `${n} jt`);
 
 const COLS = ["A", "B", "C", "D"];
 const TABS = ["Rapor", "Analisa", "Validasi"];
-const DOCS = [
-  { n: 1, stamp: "RKAS" },
-  { n: 2, stamp: "BKU" },
-  { n: 3, stamp: "LPJ" },
-  { n: 4, stamp: "PPS" }
-];
 export default function ExcelShowcase({ text }) {
   const t = text || {};
   const label = t.label || "ARB.xlsx";
@@ -63,18 +58,6 @@ export default function ExcelShowcase({ text }) {
       <div className="ex-shadow" />
 
       <div className="ex-tilt">
-        {/* ---------- tumpukan dokumen di belakang logo ---------- */}
-        <div className="ex-stack">
-          {DOCS.map(d => (
-            <div key={d.n} className={"ex-doc d" + d.n}>
-              <em />
-              <i className="ex-doc-line" />
-              <i className="ex-doc-line" />
-              <span className={"ex-stamp" + (d.n === 2 ? " warn" : "")}>{d.stamp}</span>
-            </div>
-          ))}
-        </div>
-
         {/* ---------- balok logo Excel ---------- */}
         <div className="ex-logo">
           <span className="ex-back" />
